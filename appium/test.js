@@ -5,7 +5,7 @@ const capabilities = {
   'appium:automationName': 'UiAutomator2',
   'appium:deviceName': 'Android',
   'appium:appPackage': 'com.luaschelb.NutricaoFacil',
-  'appium:appActivity': '.Settings',
+  'appium:appActivity': '.MainActivity',
 };
 
 const wdOpts = {
