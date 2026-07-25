@@ -1,7 +1,7 @@
 import { StyleSheet, SafeAreaView, Text, View, Button, ScrollView } from "react-native";
 import GraficoDeCalorias from "../Components/GraficoDeCalorias";
 import GraficoDePeso from "../Components/GraficoDePeso";
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from "@react-native-vector-icons/ionicons";
 import { useEffect, useState } from "react";
 import AnimalService from "../services/peso.service";
 import RefeicoesService from "../services/refeicoes.service";
@@ -12,7 +12,7 @@ import { useIsFocused } from '@react-navigation/native';
 
 export default function Painel() {
     const [data, setData] = useState({})
-    const [refeicoes, setRefeicoes] = useState([])
+    const [refeicoes, setRefeicoes] = useState<any[]>([])
     const [totalCalorias, setTotalCalorias] = useState(0)
     const [metaCalorias, setMetaCalorias] = useState(0)
     const [somaCaloriasPorRefeicao, setSomaCaloriasPorRefeicao] = useState([0,0,0,0])
@@ -20,9 +20,9 @@ export default function Painel() {
     const updateRefeicoes = () => {
         RefeicoesService.findAll()
             .then((response: any) => {
-                let data = response._array
+                let data = response._array || response || []
                 const initialValue = 0;
-                let refeicoesDeHoje = data
+                let refeicoesDeHoje = Array.isArray(data) ? data : []
                 let cafeDaManha = refeicoesDeHoje.filter((refeicoes : any)=> refeicoes.tipo === 1).reduce(
                     (accumulator : number, refeicao : Refeicoes) => accumulator + refeicao.calorias,
                     initialValue,
@@ -54,9 +54,11 @@ export default function Painel() {
     const updateMeta = () => {
         MetaCaloriasService.findAll()
         .then((response: any) => {
-            let data = response._array
+            let data = response._array || response || []
             console.log(data)
-            setMetaCalorias(data[data.length-1].meta)
+            if(Array.isArray(data) && data.length > 0) {
+                setMetaCalorias(data[data.length-1].meta)
+            }
         })
     }
     useEffect(() => {

@@ -5,20 +5,20 @@ import PesoService from '../services/peso.service';
 import { Peso } from '../models/Peso.model';
 
 const GraficoDePeso = () => {
-  const [dadosDePeso, setDadosDePeso] = useState([])
-  const [labels, setlabelsDePeso] = useState([])
-  const [valoresDePeso, setvaloresDePeso] = useState([])
+  const [dadosDePeso, setDadosDePeso] = useState<Peso[]>([])
+  const [labels, setlabelsDePeso] = useState<string[]>([])
+  const [valoresDePeso, setvaloresDePeso] = useState<number[]>([])
 
   useEffect(() => {
     PesoService.findAll()
         .then((response: any) => {
-          setDadosDePeso(response._array)
+            setDadosDePeso(Array.isArray(response) ? response : (response._array ?? []));
           //console.log(response._array)
         })
-  })
+  }, [])
 
   const funcao = () => {
-    if(dadosDePeso.length)
+    if (Array.isArray(dadosDePeso) && dadosDePeso.length > 0)
     {
       return ( <LineChart
         data={{

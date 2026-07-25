@@ -13,12 +13,13 @@ const wdOpts = {
   port: parseInt(process.env.APPIUM_PORT, 10) || 4723,
   logLevel: 'info',
   capabilities,
+  waitforTimeout: 10000,  // 10 seconds global timeout
 };
 
 async function runTest() {
   const driver = await remote(wdOpts);
   try {
-    const appsItem = await driver.$('//*[@text="Aparelhos conectados"]');
+    const appsItem = await driver.$('//android.widget.TextView[@text="Meta de calorias: 2000"]');
     await appsItem.click();
   } finally {
     await driver.pause(1000);

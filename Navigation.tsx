@@ -2,7 +2,7 @@ import { NavigationContainer } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import Painel from './screens/Painel'
 import Configuracoes from './screens/Configuracoes'
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from "@react-native-vector-icons/ionicons";
 import Refeicoes from './screens/Refeicoes';
 
 const Tab = createBottomTabNavigator();
@@ -21,21 +21,17 @@ function TabGroup () {
           headerTitleAlign: 'center',
             tabBarStyle: { paddingBottom: 5, paddingTop: 5 },
             tabBarIcon: ({ focused, color, size }) => {
-                let iconName = 'rocket'
+                let iconName: "home" | "home-outline" | "settings" | "settings-outline" | "restaurant" | "restaurant-outline" | "rocket" = 'rocket'
       
                 if (route.name === 'Painel') {
                   iconName = focused ? 'home' : 'home-outline';
                   return <Icon name={iconName} size={size} color={color} />;
-                  // Retorna o ícone do Ionicons com base no nome e outras propriedades
-                  return <Icon name={iconName} size={size} color={color} />;
                 } else if (route.name === 'Configurações') {
                   iconName = focused ? 'settings' : 'settings-outline';
                   return <Icon name={iconName} size={size} color={color} />;
-                  // Retorna o ícone do Ionicons com base no nome e outras propriedades
                 } else if (route.name === 'Refeições') {
                   iconName = focused ? 'restaurant' : 'restaurant-outline';
                   return <Icon name={iconName} size={size} color={color} />;
-                  // Retorna o ícone do Ionicons com base no nome e outras propriedades
                 }
                 return <Icon name={iconName} size={size} color={color} />;
             },

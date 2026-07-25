@@ -29,7 +29,7 @@ const actionAdicionarAlimento = () => {
 
 const updateSearch = (search : string) => {
   setSearch(search);
-  let resultado = alimentos.filter((alimento) =>  {
+  let resultado = (alimentos || []).filter((alimento) =>  {
     let alimentoNome = alimento.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, "").toLowerCase();
     let searchNome = search.normalize('NFD').replace(/[\u0300-\u036f]/g, "").toLowerCase();
     return alimentoNome.includes(searchNome)

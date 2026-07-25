@@ -1,5 +1,4 @@
 import { StyleSheet, SafeAreaView, Text, View, TextInput, Button, Alert, ScrollView } from "react-native";
-import Icon from 'react-native-vector-icons/FontAwesome';
 import { Input } from '@rneui/themed';
 import PesoService from "../services/peso.service";
 import { Peso } from "../models/Peso.model";
