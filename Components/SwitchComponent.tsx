@@ -20,7 +20,7 @@ const SwitchComponent: React.FunctionComponent<SearchBarComponentProps> = () => 
 const [search, setSearch] = useState("");
 const [queryResult, setQueryResult] = useState(<Text style={{padding: 15}}>Nenhum resultado encontrado</Text>);
 const [alimentos, setAlimentos] = useState(alimentosData);
-const [alimentoSelecionado, setAlimentoSelecionado] = useState({});
+const [alimentoSelecionado, setAlimentoSelecionado] = useState<alimento | null>(null);
 const [modalVisible, setmodalVisible] = useState(false);
 
 const actionAdicionarAlimento = () => {
@@ -72,12 +72,19 @@ const updateSearch = (search : string) => {
 };
 
 let salvaRefeicaoNoBD = (refeição : string, tipo: string) => {
-  //Alert.alert(refeição + ' cadastrado com sucesso!');
+  if (!alimentoSelecionado) {
+    Alert.alert('Nenhum alimento selecionado.');
+    return;
+  }
+
   console.log("clicked")
-  RefeicoesService.addData(new Refeicoes(2, alimentoSelecionado.nome, alimentoSelecionado.calorias, "2023-12-07", tipo)).then((item) => {
+  RefeicoesService.addData(new Refeicoes(2, alimentoSelecionado.nome, alimentoSelecionado.calorias, "2023-12-07", Number(tipo))).then((item) => {
       Alert.alert('Refeicao cadastrada com sucesso!');
       setmodalVisible(false)
-  })
+  }).catch((error) => {
+      console.log('Error saving refeicao:', error);
+      Alert.alert('Erro ao cadastrar a refeição.');
+  });
 }
 
 return (

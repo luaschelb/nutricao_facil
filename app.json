@@ -3,6 +3,7 @@
     "name": "NutricaoFacil",
     "slug": "NutricaoFacil",
     "version": "1.0.0",
+    "platforms": ["ios", "android", "web"],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -22,7 +23,8 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.luaschelb.NutricaoFacil"
+      "package": "com.luaschelb.NutricaoFacil",
+      "targetSdkVersion": 34
     },
     "web": {
       "favicon": "./assets/favicon.png"
