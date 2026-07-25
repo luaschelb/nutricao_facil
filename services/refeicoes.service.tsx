@@ -1,56 +1,64 @@
-
 import { Refeicoes } from '../models/Refeicoes.model'
-import {DatabaseConnection} from '../database/database-connection'
+import { DatabaseConnection } from '../database/database-connection'
 
-const db=DatabaseConnection.getConnection()
+const db = DatabaseConnection.getConnection()
+
 export default class RefeicoesService {
-    static deleteById(id: number) {
-       db.transaction(
-           tx => {
-               tx.executeSql(`delete from refeicoes where id = ?;`, [id], (_, { rows }) => {
-               }), (sqlError : any) => {
-                   console.log(sqlError);
-               }}, (txError) => {
-               console.log(txError);
-   
-           });
-   }
-   
     static addData(param: Refeicoes) {
-        return new Promise((resolve, reject) =>db.transaction(
-            tx => {
-                tx.executeSql(`insert into refeicoes (nome, calorias, created_at, tipo ) 
-                values (?, ?, ?, ?)`, 
-                [param.nome, param.calorias, param.created_at, param.tipo], 
-                (_, { insertId, rows }) => {
-                    console.log("id insert: " + insertId);
-                    resolve(insertId)
-                }), (sqlError : any) => {
-                    console.log(sqlError);
-                }}, (txError) => {
-                console.log(txError);
-            }));
+        return new Promise<number>((resolve, reject) => {
+            try {
+                const statement = db.prepareSync(`insert into refeicoes (nome, calorias, created_at, tipo) values (?, ?, ?, ?)`);
+                const result = statement.executeSync(param.nome, param.calorias, param.created_at, param.tipo);
+                statement.finalizeSync();
+                resolve(result.lastInsertRowId);
+            } catch (error) {
+                console.log('RefeicoesService.addData error', error);
+                reject(error);
+            }
+        });
+    }
+
+    static deleteById(id: number) {
+        return new Promise<number>((resolve, reject) => {
+            try {
+                const statement = db.prepareSync(`delete from refeicoes where id = ?;`);
+                const result = statement.executeSync(id);
+                statement.finalizeSync();
+                resolve(result.changes);
+            } catch (error) {
+                console.log('RefeicoesService.deleteById error', error);
+                reject(error);
+            }
+        });
     }
 
     static findAll() {
-      return new Promise((resolve, reject) => db.transaction(tx => {
-          tx.executeSql(`select * from refeicoes`, [], (_, { rows }) => {
-              resolve(rows)
-          }), (sqlError : any) => {
-                console.log(sqlError);
-          }}, (txError) => {
-                console.log(txError);
-        }))
-    }   
+        return new Promise<any[]>((resolve, reject) => {
+            try {
+                const statement = db.prepareSync(`select * from refeicoes`);
+                const result = statement.executeSync();
+                const rows = result.getAllSync();
+                statement.finalizeSync();
+                resolve(rows);
+            } catch (error) {
+                console.log('RefeicoesService.findAll error', error);
+                reject(error);
+            }
+        });
+    }
 
     static findById(id: number) {
-        return new Promise((resolve, reject) => db.transaction(tx => {
-            tx.executeSql(`select * from refeicoes where id=?`, [id], (_, { rows }) => {
-                resolve(rows)
-            }), (sqlError : any) => {
-                console.log(sqlError);
-            }}, (txError) => {
-            console.log(txError);
-        }));
+        return new Promise<any[]>((resolve, reject) => {
+            try {
+                const statement = db.prepareSync(`select * from refeicoes where id=?`);
+                const result = statement.executeSync(id);
+                const rows = result.getAllSync();
+                statement.finalizeSync();
+                resolve(rows);
+            } catch (error) {
+                console.log('RefeicoesService.findById error', error);
+                reject(error);
+            }
+        });
     }
 }

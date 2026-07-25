@@ -4,18 +4,15 @@ var db : any= null
 export default class DatabaseInit {
 
     constructor() {
-        db = DatabaseConnection.getConnection()
-        db.exec([{ sql: 'PRAGMA foreign_keys = ON;', args: [] }], false, () =>
-        console.log('Foreign keys turned on')
-    );
-        this.InitDb()
+        db = DatabaseConnection.getConnection();
+        db.execSync('PRAGMA foreign_keys = ON;');
+        this.InitDb();
     }
     private InitDb() {
-        var sql = [
+        const sql = [
             `DROP TABLE IF EXISTS peso;`,
             `DROP TABLE IF EXISTS metaCalorias;`,
             `DROP TABLE IF EXISTS refeicoes;`,
-     
             `create table if not exists peso (
                 id integer primary key autoincrement,
                 peso string,
@@ -49,19 +46,17 @@ export default class DatabaseInit {
             `
         ];
 
-        db.transaction(
-            (tx : any) => {
-                for (var i = 0; i < sql.length; i++) {
-                    console.log("execute sql : " + sql[i]);
-                    tx.executeSql(sql[i]);
+        try {
+            db.withTransactionSync(() => {
+                for (let statement of sql) {
+                    console.log("execute sql : " + statement);
+                    db.execSync(statement);
                 }
-            }, (error :any) => {
-                console.log("error call back : " + JSON.stringify(error));
-                console.log(error);
-            }, () => {
-                console.log("transaction complete call back ");
-            }
-        );
+            });
+        } catch (error: any) {
+            console.log("error initializing database:", error);
+        }
+
     }
 
 }

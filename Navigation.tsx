@@ -2,7 +2,6 @@ import { NavigationContainer } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import Painel from './screens/Painel'
 import Configuracoes from './screens/Configuracoes'
-import { createDrawerNavigator } from '@react-navigation/drawer';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Refeicoes from './screens/Refeicoes';
 
